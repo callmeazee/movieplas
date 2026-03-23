@@ -4,15 +4,19 @@ import { toggleTheme } from '../features/theme/themeSlice';
 const ThemeToggle = () => {
   const dispatch = useDispatch();
   const mode = useSelector((state) => state.theme.mode);
+  const nextMode = mode === 'dark' ? 'light' : 'dark';
 
   return (
     <button
       type="button"
       className="theme-toggle"
       onClick={() => dispatch(toggleTheme())}
-      aria-label="Toggle dark and light mode"
+      aria-label={`Switch to ${nextMode} mode`}
+      title={`Switch to ${nextMode} mode`}
     >
-      {mode === 'dark' ? 'Light' : 'Dark'}
+      <span className="theme-toggle-icon" aria-hidden="true">
+        {mode === 'dark' ? '☀' : '☾'}
+      </span>
     </button>
   );
 };

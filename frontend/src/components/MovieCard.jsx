@@ -75,7 +75,15 @@ const MovieCard = ({
       )}
 
       <div className="movie-card-meta">
-        <h4 title={title}>{title}</h4>
+        <h4 title={title}>
+          {detailPath ? (
+            <Link to={detailPath} className="movie-title-link">
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
+        </h4>
         <p>{subtitle}</p>
         {showMediaTag ? <span className="media-pill">{mediaType}</span> : null}
       </div>

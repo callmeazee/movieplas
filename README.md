@@ -1,4 +1,4 @@
-# MoviePlas
+# Movie Plus
 
 Full-stack movie discovery platform using TMDB + custom backend for auth, favorites, watch history, and admin management.
 

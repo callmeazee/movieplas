@@ -52,6 +52,14 @@ body {
   background: radial-gradient(circle at 20% 0%, var(--bg-soft), var(--bg));
   color: var(--text);
   line-height: 1.5;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 a {
@@ -133,15 +141,20 @@ p {
 
 .nav-links {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
   gap: 0.8rem;
   flex-wrap: wrap;
 }
 
+.nav-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.55rem;
+}
+
 .nav-links a,
-.btn-link,
-.theme-toggle {
+.btn-link {
   border: 1px solid var(--border);
   background: var(--bg-card);
   color: var(--text);
@@ -149,6 +162,24 @@ p {
   padding: 0.45rem 0.8rem;
   font-size: 0.92rem;
   cursor: pointer;
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.theme-toggle-icon {
+  font-size: 1.1rem;
+  line-height: 1;
 }
 
 .nav-links a.active {
@@ -285,17 +316,16 @@ p {
   overflow-x: auto;
   gap: 0.8rem;
   padding-bottom: 0.4rem;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .scroll-row::-webkit-scrollbar,
-.continue-row::-webkit-scrollbar {
-  height: 8px;
-}
-
-.scroll-row::-webkit-scrollbar-thumb,
-.continue-row::-webkit-scrollbar-thumb {
-  background: var(--primary-soft);
-  border-radius: 999px;
+.continue-row::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .movie-card {
@@ -356,6 +386,18 @@ p {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.movie-title-link {
+  display: block;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-title-link:hover {
+  color: var(--primary);
 }
 
 .movie-card-meta p {
@@ -468,6 +510,8 @@ p {
   overflow-x: auto;
   gap: 0.8rem;
   padding-bottom: 0.4rem;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .continue-card {
@@ -698,6 +742,8 @@ p {
 
 .table-wrap {
   overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 table {
@@ -747,6 +793,11 @@ td {
 
   .nav-links {
     justify-content: flex-start;
+  }
+
+  .nav-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
   }
 
   .admin-grid,

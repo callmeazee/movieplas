@@ -24,7 +24,7 @@ const AppShell = () => {
       <header className="top-nav">
         <div className="brand-wrap">
           <NavLink to="/" className="brand">
-            MoviePlas
+            Movie Plus
           </NavLink>
         </div>
 
@@ -38,24 +38,26 @@ const AppShell = () => {
           <button type="submit">Search</button>
         </form>
 
-        <nav className="nav-links">
-          <NavLink to="/discover/movie">Movies</NavLink>
-          <NavLink to="/discover/tv">TV</NavLink>
-          {user ? <NavLink to="/favorites">Favorites</NavLink> : null}
-          {user ? <NavLink to="/history">History</NavLink> : null}
-          {user?.role === 'admin' ? <NavLink to="/admin">Admin</NavLink> : null}
+        <div className="nav-actions">
+          <nav className="nav-links">
+            <NavLink to="/discover/movie">Movies</NavLink>
+            <NavLink to="/discover/tv">TV</NavLink>
+            {user ? <NavLink to="/favorites">Favorites</NavLink> : null}
+            {user ? <NavLink to="/history">History</NavLink> : null}
+            {user?.role === 'admin' ? <NavLink to="/admin">Admin</NavLink> : null}
+            {user ? (
+              <button type="button" className="btn-link" onClick={() => dispatch(logoutUser())}>
+                Logout
+              </button>
+            ) : (
+              <>
+                {location.pathname !== '/login' ? <NavLink to="/login">Login</NavLink> : null}
+                {location.pathname !== '/signup' ? <NavLink to="/signup">Sign up</NavLink> : null}
+              </>
+            )}
+          </nav>
           <ThemeToggle />
-          {user ? (
-            <button type="button" className="btn-link" onClick={() => dispatch(logoutUser())}>
-              Logout
-            </button>
-          ) : (
-            <>
-              {location.pathname !== '/login' ? <NavLink to="/login">Login</NavLink> : null}
-              {location.pathname !== '/signup' ? <NavLink to="/signup">Sign up</NavLink> : null}
-            </>
-          )}
-        </nav>
+        </div>
       </header>
 
       <main className="main-content">
