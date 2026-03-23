@@ -587,6 +587,44 @@ p {
   border: 1px solid var(--border);
   background: var(--bg-soft);
   font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.1;
+  min-height: 38px;
+}
+
+.cast-card {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.cast-photo {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.cast-photo-placeholder {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in oklab, var(--bg-soft) 85%, transparent),
+    color-mix(in oklab, var(--bg-soft) 85%, transparent) 12px,
+    color-mix(in oklab, var(--bg-card) 80%, transparent) 12px,
+    color-mix(in oklab, var(--bg-card) 80%, transparent) 24px
+  );
 }
 
 .details-actions,

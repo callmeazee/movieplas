@@ -165,9 +165,14 @@ const DetailsPage = () => {
           {cast.map((member) => (
             <article key={member.id} className="cast-card">
               {member.profile_path ? (
-                <img src={getImageUrl(member.profile_path)} alt={member.name} loading="lazy" />
+                <img
+                  className="cast-photo"
+                  src={getImageUrl(member.profile_path)}
+                  alt={member.name}
+                  loading="lazy"
+                />
               ) : (
-                <div className="no-poster" />
+                <div className="cast-photo-placeholder">No Photo</div>
               )}
               <h4>{member.name}</h4>
               <p>{member.character || 'Unknown role'}</p>
